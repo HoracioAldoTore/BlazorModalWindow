@@ -1,0 +1,41 @@
+﻿@if (IsVisible)
+{
+    <div class="win-modal-backdrop" >
+        <!-- Ventana estilo Windows -->
+        <div class="win-window" @onclick:stopPropagation="true">
+
+            <!-- Barra de título -->
+            <div class="win-titlebar">
+                <span class="win-title">@Titulo</span>
+                <div class="win-controls">
+                    <!-- Solo dejamos el botón de cerrar -->
+                    <button class="win-btn win-close" title="Cerrar" @onclick="Cerrar">✕</button>
+                </div>
+            </div>
+
+            <!-- Cuerpo de la ventana -->
+            <div class="win-body">
+                @ChildContent
+            </div>
+
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public string Titulo { get; set; } = "Ventana";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private async Task Cerrar()
+    {
+        IsVisible = false;
+        await OnClose.InvokeAsync();
+    }
+
+    private async Task CerrarAlFondo()
+    {
+        await Cerrar();
+    }
+}

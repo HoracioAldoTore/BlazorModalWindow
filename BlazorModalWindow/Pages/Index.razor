@@ -1,0 +1,31 @@
+﻿@page "/"
+
+<ModalWindow IsVisible="@isVisible" Titulo="Ingrese un dato" OnClose="WindowOnClose">
+    <InputText id="txtNombre"
+               class="form-control"
+               @bind-Value="Nombre"
+               placeholder="Presiona enter" />
+</ModalWindow>
+
+<button @onclick="Change">
+    Open
+</button>
+
+<br />
+@Nombre
+
+@code{
+    private string Nombre { set; get; } = string.Empty;
+
+    private bool isVisible { set; get; } = false;
+
+    private void Change()
+    {
+        isVisible = !isVisible;
+    }
+
+    private void WindowOnClose()
+    {
+        isVisible = false;
+    }
+}
