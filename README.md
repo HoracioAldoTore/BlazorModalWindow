@@ -88,3 +88,9 @@ En una página o componente padre (como `Pages/Index.razor`), vinculá la visibi
 git clone [https://github.com/HoracioAldoTore/BlazorModalWindow.git](https://github.com/HoracioAldoTore/BlazorModalWindow.git)
 cd BlazorModalWindow
 dotnet run
+```
+
+## Recursos relacionados
+
+* **Demostración en video:** [Ver Short en YouTube](https://www.youtube.com/shorts/JaMTYDsWWOk)
+* **Curso práctico:** [Componentización práctica en Blazor con C#](https://sucuchito.app/programatore/productos/curso-de-componentizacion-practica-en-blazor-con-csharp)
